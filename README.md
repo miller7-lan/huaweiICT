@@ -3,12 +3,13 @@
 当前基线：2026-10-22。面向华为 ICT 大赛第三题，以居民身份证换领公开资料为试点，使用 Nexent MCP 与 Skills 串联资产登记、本体候选、检索推理和更新复核。目标是可演示、可复现、材料完整；[官方要求](docs/赛题3资料/官方赛题摘录.md)及[当前开发设计正文](docs/competition/当前开发设计正文-2026-10-21.md)是参赛范围入口。
 
 
-## 当前版本（2026-11-26）：V4.0 / 原生智能体 V4.0.1
+## 当前版本（2026-11-29）：V4.0.2（初赛提交版）
 
-- **跨文档问答**：源码冻结 `460a2be`，复现指纹 `b50ffc5b…`，593 单元冻结语料。Nexent 智能体只调用两个 MCP 工具：`govkb_flow_open`（范围门与检索）和 `govkb_flow_submit`（逐条核验、修复一次、补查一次、逐条取舍），最终答复只用核验后的结果。模型为百炼 `kimi-k3.1-pro`，`deepseek-flash` 配置保留。
-- **入口**：[材料入口](docs/competition/README.md)、[r22 正文与技术附录](docs/competition/materials-r22/README.md)、[V4.0 局限与表述边界](docs/competition/已知局限与材料表述边界-V4.0-2026-11-26.md)、[智能体导出](config/exports/frozen-flow-20261114/README.md)、[冻结回执](evidence/crossdoc-flow-v3/V40-freeze-receipt-20261126.json)。
-- **口径**：V4.0 的效果数字都是开发对比，不是独立评测。30 题盲评原结论（结果可接受 43/60，普通检索 51/60）不变。
-- **包内自测**：`PYTHONPATH=src python -m pytest -q` 加 `SUBMISSION-MANIFEST.json` 中 `core_tests` 所列 12 个文件，不调用模型。
+- **跨文档问答**：源码冻结 `460a2be`，复现指纹 `b50ffc5b…`，593 单元冻结语料；V4.0.2 = 同一冻结源码，问答服务开启作答后补查（`--follow-up-after-answer`），见 [V4.0.2 说明](docs/competition/V4.0.2-作答后补查-2026-11-26.md)。Nexent 智能体只调用两个 MCP 工具：`govkb_flow_open`（范围门与检索）和 `govkb_flow_submit`（逐条核验、修复一次、补查一次、逐条取舍），最终答复只用核验后的结果。模型为百炼 `kimi-k3.1-pro`。
+- **正式评测**：Z24 独立新题（隔离出题、队长复核、冻结预检、三方法同跑、单人盲评），应作答 12 题流程误停 1 题（单次调用 7、普通检索 11），应停止 7 题流程停住 4 题、另两种各 5 题，另有 2 道漏核心；补充对比闭卷大模型与关键词机器人。见 [Z24 结果](docs/competition/Z24正式独立评测结果-2026-11-27.md)。30 题盲评原结论（43/60，普通检索 51/60）保留不变。
+- **入口**：[材料入口](docs/competition/README.md)、[r23 正文与技术附录](docs/competition/materials-r23/README.md)、[V4.0 局限与表述边界](docs/competition/已知局限与材料表述边界-V4.0-2026-11-26.md)、[智能体导出](config/exports/frozen-flow-20261114/README.md)、[冻结回执](evidence/crossdoc-flow-v3/V40-freeze-receipt-20261126.json)。
+- **包内自测**：`PYTHONPATH=src python -m pytest -q` 加 `SUBMISSION-MANIFEST.json` 中 `core_tests` 所列文件，不调用模型；异机 L1 复现见 `evidence/l1-linux-v40-20261126.json`。
+- **分支**：`main` 即提交版本。2026-11-23 合入 main 的 PR #10（V3 修复）没有进入 V4.0 冻结，原状态保留在标签 `archive/main-pr10-20261123`。
 
 下文“已验证范围”为 10 月 22 日基线的固定情境结果，保留原日期。
 
